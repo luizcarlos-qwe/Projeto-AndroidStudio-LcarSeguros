@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="#FFFFFF">
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="24dp">
+
+    <ImageView
+      android:id="@+id/logoContato"
+      android:layout_width="220dp"
+      android:layout_height="100dp"
+      android:src="@drawable/logo_lcar"
+      android:scaleType="fitCenter"
+      android:contentDescription="Logo"
+      app:layout_constraintTop_toTopOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+      android:id="@+id/tituloContato"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="Contato da Corretora"
+      android:textSize="28sp"
+      android:textStyle="bold"
+      android:textColor="#111111"
+      android:layout_marginTop="16dp"
+      app:layout_constraintTop_toBottomOf="@id/logoContato"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <View
+      android:id="@+id/faixaContato"
+      android:layout_width="120dp"
+      android:layout_height="6dp"
+      android:background="#FFD400"
+      android:layout_marginTop="10dp"
+      app:layout_constraintTop_toBottomOf="@id/tituloContato"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <LinearLayout
+      android:id="@+id/cardDados"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:padding="18dp"
+      android:background="@drawable/campo_input"
+      android:layout_marginTop="26dp"
+      app:layout_constraintTop_toBottomOf="@id/faixaContato"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent">
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="L.CAR Corretora de Seguros"
+        android:textColor="#E51B23"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Telefone/WhatsApp: (34) 3241-4983"
+        android:textColor="#111111"
+        android:textSize="15sp"
+        android:layout_marginTop="12dp" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="E-mail: lcarseguros@gmail.com"
+        android:textColor="#111111"
+        android:textSize="15sp"
+        android:layout_marginTop="8dp" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="E-mail: lcarseguros@yahoo.com"
+        android:textColor="#111111"
+        android:textSize="15sp"
+        android:layout_marginTop="8dp" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Instagram: @lcarseguros"
+        android:textColor="#111111"
+        android:textSize="15sp"
+        android:layout_marginTop="8dp" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Endereço: Rua Quinca Mariano, 2 - Centro"
+        android:textColor="#111111"
+        android:textSize="15sp"
+        android:layout_marginTop="8dp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+      android:id="@+id/cardEquipe"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:padding="18dp"
+      android:background="@drawable/campo_input"
+      android:layout_marginTop="18dp"
+      app:layout_constraintTop_toBottomOf="@id/cardDados"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent">
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Equipe"
+        android:textColor="#E51B23"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Luiz Carlos Araujo\nEliabia Araujo e Araujo\nLuiz Carlos de Araujo Filho\nGabriela Almeida Castro\nBruna Silva Ferreira\nAna Luiza Vieira - Recepcionista"
+        android:textColor="#111111"
+        android:textSize="15sp"
+        android:lineSpacingExtra="6dp"
+        android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+      android:id="@+id/cardWhats"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:padding="18dp"
+      android:background="@drawable/campo_input"
+      android:layout_marginTop="18dp"
+      app:layout_constraintTop_toBottomOf="@id/cardEquipe"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent">
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="WhatsApp dos Corretores"
+        android:textColor="#E51B23"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Luiz Filho: (34) 98838-4877\nLuiz Carlos: (34) 98827-8891\nEliabia: (34) 98700-4983"
+        android:textColor="#111111"
+        android:textSize="15sp"
+        android:lineSpacingExtra="6dp"
+        android:layout_marginTop="12dp" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Gabriela, Bruna e Ana Luiza ficam responsáveis pelo WhatsApp fixo: (34) 3241-4983"
+        android:textColor="#555555"
+        android:textSize="14sp"
+        android:lineSpacingExtra="5dp"
+        android:layout_marginTop="14dp" />
+
+    </LinearLayout>
+
+    <Button
+      android:id="@+id/btnVoltarContato"
+      android:layout_width="0dp"
+      android:layout_height="56dp"
+      android:text="Voltar ao Menu"
+      android:textAllCaps="false"
+      android:textStyle="bold"
+      android:textColor="#111111"
+      android:textSize="16sp"
+      android:backgroundTint="#FFD400"
+      android:layout_marginTop="28dp"
+      android:layout_marginBottom="40dp"
+      app:layout_constraintTop_toBottomOf="@id/cardWhats"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>

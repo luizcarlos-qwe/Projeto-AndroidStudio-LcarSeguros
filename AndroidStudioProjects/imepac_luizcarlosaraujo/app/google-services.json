@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "515349380836",
+    "project_id": "projeto-luizcarlos",
+    "storage_bucket": "projeto-luizcarlos.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:515349380836:android:e1962c29bdb6208f3476f1",
+        "android_client_info": {
+          "package_name": "com.example.imepac_luizcarlosaraujo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBN8anVKsuQAIgzblPudtEzFYZRDxZWl0w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

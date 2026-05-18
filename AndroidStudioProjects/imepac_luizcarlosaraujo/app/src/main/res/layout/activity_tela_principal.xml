@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="#FFFFFF"
+  tools:context=".TelaPrincipal">
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="24dp">
+
+    <ImageView
+      android:id="@+id/logoHome"
+      android:layout_width="280dp"
+      android:layout_height="135dp"
+      android:src="@drawable/logo_lcar"
+      android:scaleType="fitCenter"
+      android:contentDescription="Logo L.CAR"
+      app:layout_constraintTop_toTopOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+      android:id="@+id/textTituloHome"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="Área Principal"
+      android:textColor="#111111"
+      android:textSize="28sp"
+      android:textStyle="bold"
+      android:layout_marginTop="18dp"
+      app:layout_constraintTop_toBottomOf="@id/logoHome"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+      android:id="@+id/textSubtituloHome"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="Bem-vindo à L.CAR Corretora"
+      android:textColor="#E51B23"
+      android:textSize="16sp"
+      android:textStyle="bold"
+      android:layout_marginTop="6dp"
+      app:layout_constraintTop_toBottomOf="@id/textTituloHome"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <View
+      android:id="@+id/faixaAmarela"
+      android:layout_width="120dp"
+      android:layout_height="6dp"
+      android:background="#FFD400"
+      android:layout_marginTop="14dp"
+      app:layout_constraintTop_toBottomOf="@id/textSubtituloHome"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+      android:id="@+id/btnCotacao"
+      android:layout_width="290dp"
+      android:layout_height="56dp"
+      android:text="Solicitar Cotação"
+      android:textAllCaps="false"
+      android:textStyle="bold"
+      android:textColor="#FFFFFF"
+      android:backgroundTint="#E51B23"
+      android:layout_marginTop="32dp"
+      app:layout_constraintTop_toBottomOf="@id/faixaAmarela"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+      android:id="@+id/btnListaSeguros"
+      android:layout_width="290dp"
+      android:layout_height="56dp"
+      android:text="Tipos de Seguros"
+      android:textAllCaps="false"
+      android:textStyle="bold"
+      android:textColor="#FFFFFF"
+      android:backgroundTint="#E51B23"
+      android:layout_marginTop="14dp"
+      app:layout_constraintTop_toBottomOf="@id/btnCotacao"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+      android:id="@+id/btnContato"
+      android:layout_width="290dp"
+      android:layout_height="56dp"
+      android:text="Contato da Corretora"
+      android:textAllCaps="false"
+      android:textStyle="bold"
+      android:textColor="#FFFFFF"
+      android:backgroundTint="#E51B23"
+      android:layout_marginTop="14dp"
+      app:layout_constraintTop_toBottomOf="@id/btnListaSeguros"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+      android:id="@+id/btnConsultaCep"
+      android:layout_width="290dp"
+      android:layout_height="56dp"
+      android:text="Consultar CEP"
+      android:textAllCaps="false"
+      android:textStyle="bold"
+      android:textColor="#FFFFFF"
+      android:backgroundTint="#E51B23"
+      android:layout_marginTop="14dp"
+      app:layout_constraintTop_toBottomOf="@id/btnContato"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+      android:id="@+id/btnSair"
+      android:layout_width="290dp"
+      android:layout_height="56dp"
+      android:text="Sair"
+      android:textAllCaps="false"
+      android:textStyle="bold"
+      android:textColor="#111111"
+      android:backgroundTint="#FFD400"
+      android:layout_marginTop="26dp"
+      app:layout_constraintTop_toBottomOf="@id/btnConsultaCep"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

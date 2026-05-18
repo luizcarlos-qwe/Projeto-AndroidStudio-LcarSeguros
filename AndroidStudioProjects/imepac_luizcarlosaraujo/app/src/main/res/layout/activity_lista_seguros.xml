@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="#FFFFFF">
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="24dp">
+
+    <ImageView
+      android:id="@+id/logoSeguros"
+      android:layout_width="220dp"
+      android:layout_height="120dp"
+      android:src="@drawable/logo_lcar"
+      android:scaleType="fitCenter"
+      android:contentDescription="Logo"
+      app:layout_constraintTop_toTopOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+      android:id="@+id/tituloSeguros"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="Tipos de Seguros"
+      android:textSize="32sp"
+      android:textStyle="bold"
+      android:textColor="#111111"
+      android:layout_marginTop="20dp"
+      app:layout_constraintTop_toBottomOf="@id/logoSeguros"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+      android:id="@+id/subtituloSeguros"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="Confira os seguros disponíveis"
+      android:textSize="16sp"
+      android:textStyle="bold"
+      android:textColor="#E51B23"
+      android:layout_marginTop="8dp"
+      app:layout_constraintTop_toBottomOf="@id/tituloSeguros"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- CARRO -->
+
+    <LinearLayout
+      android:id="@+id/cardCarro"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:padding="22dp"
+      android:background="@drawable/campo_input"
+      android:layout_marginTop="30dp"
+      android:elevation="3dp"
+      app:layout_constraintTop_toBottomOf="@id/subtituloSeguros"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent">
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Seguro de Carro"
+        android:textStyle="bold"
+        android:textSize="22sp"
+        android:textColor="#E51B23" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Cobertura completa para veículos de passeio."
+        android:textSize="15sp"
+        android:textColor="#111111"
+        android:layout_marginTop="10dp" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="• Placa do veículo\n• Chassi\n• Modelo e ano\n• Uso particular ou aplicativo"
+        android:textSize="14sp"
+        android:textColor="#555555"
+        android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+
+    <!-- MOTO -->
+
+    <LinearLayout
+      android:id="@+id/cardMoto"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:padding="22dp"
+      android:background="@drawable/campo_input"
+      android:layout_marginTop="18dp"
+      android:elevation="3dp"
+      app:layout_constraintTop_toBottomOf="@id/cardCarro"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent">
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Seguro de Moto"
+        android:textStyle="bold"
+        android:textSize="22sp"
+        android:textColor="#E51B23" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Proteção para motos urbanas e alta cilindrada."
+        android:textSize="15sp"
+        android:textColor="#111111"
+        android:layout_marginTop="10dp" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="• Cilindrada\n• Placa\n• Chassi\n• Uso diário ou lazer"
+        android:textSize="14sp"
+        android:textColor="#555555"
+        android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+
+    <!-- CAMINHÃO -->
+
+    <LinearLayout
+      android:id="@+id/cardCaminhao"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:padding="22dp"
+      android:background="@drawable/campo_input"
+      android:layout_marginTop="18dp"
+      android:elevation="3dp"
+      app:layout_constraintTop_toBottomOf="@id/cardMoto"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent">
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Seguro de Caminhão"
+        android:textStyle="bold"
+        android:textSize="22sp"
+        android:textColor="#E51B23" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Cobertura para caminhões e transporte de cargas."
+        android:textSize="15sp"
+        android:textColor="#111111"
+        android:layout_marginTop="10dp" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="• Tipo da carroceria\n• Tipo de carga transportada\n• Seguro de carga\n• Placa e chassi"
+        android:textSize="14sp"
+        android:textColor="#555555"
+        android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+
+    <!-- VANS -->
+
+    <LinearLayout
+      android:id="@+id/cardUtilitario"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:padding="22dp"
+      android:background="@drawable/campo_input"
+      android:layout_marginTop="18dp"
+      android:elevation="3dp"
+      app:layout_constraintTop_toBottomOf="@id/cardCaminhao"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent">
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Seguro para Vans e Utilitários"
+        android:textStyle="bold"
+        android:textSize="22sp"
+        android:textColor="#E51B23" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ideal para veículos comerciais e transporte."
+        android:textSize="15sp"
+        android:textColor="#111111"
+        android:layout_marginTop="10dp" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="• Transporte escolar\n• Viagens e excursões\n• Transporte de passageiros\n• Uso comercial"
+        android:textSize="14sp"
+        android:textColor="#555555"
+        android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+
+    <!-- ELÉTRICOS -->
+
+    <LinearLayout
+      android:id="@+id/cardEletrico"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:padding="22dp"
+      android:background="@drawable/campo_input"
+      android:layout_marginTop="18dp"
+      android:elevation="3dp"
+      app:layout_constraintTop_toBottomOf="@id/cardUtilitario"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent">
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Seguro para Veículos Elétricos"
+        android:textStyle="bold"
+        android:textSize="22sp"
+        android:textColor="#E51B23" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Proteção para carros, motos e bikes elétricas."
+        android:textSize="15sp"
+        android:textColor="#111111"
+        android:layout_marginTop="10dp" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="• Modelo elétrico\n• Informações da bateria\n• Chassi\n• Placa (quando possuir)"
+        android:textSize="14sp"
+        android:textColor="#555555"
+        android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+
+    <Button
+      android:id="@+id/btnVoltarSeguros"
+      android:layout_width="0dp"
+      android:layout_height="56dp"
+      android:text="Voltar ao Menu"
+      android:textAllCaps="false"
+      android:textStyle="bold"
+      android:textColor="#000000"
+      android:textSize="16sp"
+      android:backgroundTint="#F4C400"
+      android:layout_marginTop="30dp"
+      android:layout_marginBottom="40dp"
+      app:layout_constraintTop_toBottomOf="@id/cardEletrico"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>

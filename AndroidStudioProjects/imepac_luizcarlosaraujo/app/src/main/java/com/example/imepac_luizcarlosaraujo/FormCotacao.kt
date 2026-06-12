@@ -14,6 +14,8 @@ class FormCotacao : AppCompatActivity() {
     super.onCreate(savedInstanceState)
     setContentView(R.layout.activity_form_cotacao)
 
+    val banco = DatabaseHelper(this)
+
     val cpf = findViewById<EditText>(R.id.editCpf)
     val nome = findViewById<EditText>(R.id.editNome)
     val telefone = findViewById<EditText>(R.id.editTelefone)
@@ -44,25 +46,49 @@ class FormCotacao : AppCompatActivity() {
         textoChassi.isEmpty() ||
         textoTipoCotacao.isEmpty()
       ) {
-
         Toast.makeText(
           this,
-          "Preencher todos os campos",
+          "Preencha todos os campos",
           Toast.LENGTH_SHORT
         ).show()
-
       } else {
 
-        Toast.makeText(
-          this,
-          "Solicitação enviada",
-          Toast.LENGTH_LONG
-        ).show()
+        val salvou = banco.inserirCotacao(
+          textoCpf,
+          textoNome,
+          textoTelefone,
+          textoUsoVeiculo,
+          textoPlaca,
+          textoChassi,
+          textoTipoCotacao
+        )
+
+        if (salvou) {
+          Toast.makeText(
+            this,
+            "Cotação salva com sucesso!",
+            Toast.LENGTH_LONG
+          ).show()
+
+          cpf.text.clear()
+          nome.text.clear()
+          telefone.text.clear()
+          usoVeiculo.text.clear()
+          placa.text.clear()
+          chassi.text.clear()
+          tipoCotacao.text.clear()
+
+        } else {
+          Toast.makeText(
+            this,
+            "Erro ao salvar cotação",
+            Toast.LENGTH_SHORT
+          ).show()
+        }
       }
     }
 
     btnVoltar.setOnClickListener {
-
       val intent = Intent(this, TelaPrincipal::class.java)
       startActivity(intent)
       finish()

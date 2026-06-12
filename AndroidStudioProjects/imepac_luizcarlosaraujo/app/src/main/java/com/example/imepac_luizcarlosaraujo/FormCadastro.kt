@@ -9,6 +9,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.UserProfileChangeRequest
 
 class FormCadastro : AppCompatActivity() {
 
@@ -53,11 +54,22 @@ class FormCadastro : AppCompatActivity() {
           auth.createUserWithEmailAndPassword(textoEmail, textoSenha)
             .addOnCompleteListener { task ->
               if (task.isSuccessful) {
-                Toast.makeText(this, "Cadastro concluído", Toast.LENGTH_LONG).show()
 
-                val intent = Intent(this, FormLogin::class.java)
-                startActivity(intent)
-                finish()
+                val usuarioFirebase = auth.currentUser
+
+                val perfil = UserProfileChangeRequest.Builder()
+                  .setDisplayName(textoUsuario)
+                  .build()
+
+                usuarioFirebase?.updateProfile(perfil)
+                  ?.addOnCompleteListener {
+                    Toast.makeText(this, "Cadastro concluído", Toast.LENGTH_LONG).show()
+
+                    val intent = Intent(this, FormLogin::class.java)
+                    startActivity(intent)
+                    finish()
+                  }
+
               } else {
                 Toast.makeText(
                   this,

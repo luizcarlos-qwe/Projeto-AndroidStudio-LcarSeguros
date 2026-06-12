@@ -8,6 +8,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import org.json.JSONObject
+import java.net.HttpURLConnection
 import java.net.URL
 
 class ConsultaCep : AppCompatActivity() {
@@ -24,12 +25,13 @@ class ConsultaCep : AppCompatActivity() {
     val textRisco = findViewById<TextView>(R.id.textRiscoCep)
 
     btnConsultar.setOnClickListener {
-      val cep = editCep.text.toString().trim()
+      val cepDigitado = editCep.text.toString().trim()
+      val cepLimpo = cepDigitado.replace("[^0-9]".toRegex(), "")
 
-      if (cep.isEmpty() || cep.length < 8) {
-        Toast.makeText(this, "Digite um CEP válido", Toast.LENGTH_SHORT).show()
+      if (cepLimpo.length != 8) {
+        Toast.makeText(this, "Digite um CEP válido com 8 números", Toast.LENGTH_SHORT).show()
       } else {
-        consultarCep(cep, textResultado, textRisco)
+        consultarCep(cepLimpo, textResultado, textRisco)
       }
     }
 
@@ -48,36 +50,53 @@ class ConsultaCep : AppCompatActivity() {
     Thread {
       try {
         val url = URL("https://viacep.com.br/ws/$cep/json/")
-        val resposta = url.readText()
+        val conexao = url.openConnection() as HttpURLConnection
+
+        conexao.requestMethod = "GET"
+        conexao.connectTimeout = 10000
+        conexao.readTimeout = 10000
+        conexao.doInput = true
+
+        val resposta = conexao.inputStream.bufferedReader().use { it.readText() }
+
         val json = JSONObject(resposta)
 
         if (json.has("erro")) {
           runOnUiThread {
+            textResultado.text = "CEP não encontrado."
+            textRisco.text = "Não foi possível gerar análise de risco."
             Toast.makeText(this, "CEP não encontrado", Toast.LENGTH_SHORT).show()
           }
           return@Thread
         }
 
-        val logradouro = json.optString("logradouro")
-        val bairro = json.optString("bairro")
-        val cidade = json.optString("localidade")
-        val estado = json.optString("uf")
+        val logradouro = json.optString("logradouro", "Não informado")
+        val bairro = json.optString("bairro", "Não informado")
+        val cidade = json.optString("localidade", "Não informado")
+        val estado = json.optString("uf", "Não informado")
+        val ddd = json.optString("ddd", "Não informado")
 
         val risco = calcularRisco(cidade, estado)
 
         runOnUiThread {
           textResultado.text =
             "Endereço encontrado:\n\n" +
+              "CEP: $cep\n" +
               "Rua: $logradouro\n" +
               "Bairro: $bairro\n" +
               "Cidade: $cidade\n" +
-              "Estado: $estado"
+              "Estado: $estado\n" +
+              "DDD: $ddd"
 
           textRisco.text = risco
         }
 
+        conexao.disconnect()
+
       } catch (e: Exception) {
         runOnUiThread {
+          textResultado.text = "Erro ao consultar CEP."
+          textRisco.text = "Verifique sua conexão ou tente novamente."
           Toast.makeText(
             this,
             "Erro ao consultar CEP",
@@ -90,14 +109,14 @@ class ConsultaCep : AppCompatActivity() {
 
   private fun calcularRisco(cidade: String, estado: String): String {
     return when {
-      estado == "RJ" -> {
+      estado.equals("RJ", true) -> {
         "Análise de risco:\n\n" +
           "Taxa de roubo: Alta\n" +
           "Taxa de sinistralidade: Alta\n" +
           "Observação: região com maior risco para seguro veicular."
       }
 
-      estado == "SP" -> {
+      estado.equals("SP", true) -> {
         "Análise de risco:\n\n" +
           "Taxa de roubo: Alta\n" +
           "Taxa de sinistralidade: Média\n" +
@@ -118,7 +137,7 @@ class ConsultaCep : AppCompatActivity() {
           "Observação: região com risco moderado para seguro veicular."
       }
 
-      estado == "MG" -> {
+      estado.equals("MG", true) -> {
         "Análise de risco:\n\n" +
           "Taxa de roubo: Média\n" +
           "Taxa de sinistralidade: Média\n" +

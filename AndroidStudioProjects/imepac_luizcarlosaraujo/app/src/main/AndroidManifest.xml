@@ -16,6 +16,14 @@
     tools:targetApi="31">
 
     <activity
+      android:name=".VisualizarCotacaoActivity"
+      android:exported="false" />
+
+    <activity
+      android:name=".EditarCotacaoActivity"
+      android:exported="false" />
+
+    <activity
       android:name=".ConsultaCep"
       android:exported="false" />
 
@@ -25,6 +33,10 @@
 
     <activity
       android:name=".ListaSeguros"
+      android:exported="false" />
+
+    <activity
+      android:name=".ListaCotacoesActivity"
       android:exported="false" />
 
     <activity

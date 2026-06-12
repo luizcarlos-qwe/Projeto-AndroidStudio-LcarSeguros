@@ -3,6 +3,7 @@ package com.example.imepac_luizcarlosaraujo
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -26,7 +27,22 @@ class TelaPrincipal : AppCompatActivity() {
     val btnListaSeguros = findViewById<Button>(R.id.btnListaSeguros)
     val btnContato = findViewById<Button>(R.id.btnContato)
     val btnConsultaCep = findViewById<Button>(R.id.btnConsultaCep)
+
+    // NOVO BOTÃO
+    val btnListaCotacoes = findViewById<Button>(R.id.btnListaCotacoes)
+
     val btnSair = findViewById<Button>(R.id.btnSair)
+
+    val textNomeUsuario = findViewById<TextView>(R.id.textNomeUsuario)
+    val textEmailUsuario = findViewById<TextView>(R.id.textEmailUsuario)
+
+    val usuarioAtual = FirebaseAuth.getInstance().currentUser
+
+    val nomeUsuario = usuarioAtual?.displayName ?: "Usuário"
+    val emailUsuario = usuarioAtual?.email ?: "Email não encontrado"
+
+    textNomeUsuario.text = "Olá, $nomeUsuario"
+    textEmailUsuario.text = emailUsuario
 
     btnCotacao.setOnClickListener {
       val intent = Intent(this, FormCotacao::class.java)
@@ -45,6 +61,12 @@ class TelaPrincipal : AppCompatActivity() {
 
     btnConsultaCep.setOnClickListener {
       val intent = Intent(this, ConsultaCep::class.java)
+      startActivity(intent)
+    }
+
+    // ABRIR LISTA DE COTAÇÕES
+    btnListaCotacoes.setOnClickListener {
+      val intent = Intent(this, ListaCotacoesActivity::class.java)
       startActivity(intent)
     }
 
